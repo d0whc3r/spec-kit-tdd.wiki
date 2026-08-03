@@ -11,8 +11,9 @@ work is not the command that does it.
 | [`/speckit.tdd.run`](#speckittddrun)       | the implementation phase | the test list, the profile, `spec.md`                          | tests, source, `specs/<feature>/tdd/cycle-log.md`                |
 | [`/speckit.tdd.verify`](#speckittddverify) | after the loop           | the cycle log, git history, the tests and source as they stand | `specs/<feature>/tdd/verification.md`, remediation in `tasks.md` |
 
-Two hooks fire automatically if you leave them enabled, and both ask first:
-`after_tasks` runs `plan`, `after_implement` runs `verify`.
+Three hooks offer the right command at the right moment if you leave them enabled,
+and each asks first: `after_tasks` offers `plan`, `before_implement` offers `run`,
+`after_implement` offers `verify`.
 
 ***
 
@@ -192,7 +193,7 @@ ordered so the blocking ones come first. Clearing them is the loop's job or your
 | --------------------- | ---------------- | --------------------------------------------------------- |
 | `refresh`             | `setup`, `plan`  | Re-detect or re-derive, preserving ids, reporting changes |
 | a path                | `setup`          | Detect one subtree of a monorepo                          |
-| a feature name        | `plan`, `verify` | Target that feature instead of the current branch's       |
+| a feature name        | `plan`, `verify` | Target that feature instead of the resolved one           |
 | a behavior id         | `run`            | Run the loop on exactly those behaviors                   |
 | `next`                | `run`            | One cycle on the first `PENDING` behavior. The default    |
 | `all`                 | `run`            | Keep cycling until the list is done                       |
